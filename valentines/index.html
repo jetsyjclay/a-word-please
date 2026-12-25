@@ -8,11 +8,9 @@
 html,body{margin:0;height:100%}
 html{background:#ffffff}
 body{background:#ffffff;display:flex;align-items:center;justify-content:center;padding:24px 18px;box-sizing:border-box;min-height:100vh}
-.card{background:#ffffff;border-radius:6px;width:100%;max-width:520px;text-align:center;padding:22px;background:repeating-linear-gradient(135deg,#7a1230 0 14px,#f2a7b8 14px 28px);border-radius:8px}
+.card{min-width:0;box-sizing:border-box;background:#ffffff;border-radius:6px;width:100%;max-width:520px;text-align:center;padding:22px;background:repeating-linear-gradient(135deg,#7a1230 0 14px,#f2a7b8 14px 28px);border-radius:8px}
 .in{background:#fff;border-radius:4px;padding:44px 20px 40px}
-.word{font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:clamp(30px,10vw,58px);line-height:1.05;color:#7a1230;margin:0 0 14px;overflow-wrap:anywhere;hyphens:auto}
-.word.long{font-size:clamp(20px,6.4vw,34px)}
-.word.xl{font-size:clamp(13px,3.9vw,26px);hyphens:none;overflow-wrap:normal}
+.word{font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:clamp(30px,10vw,58px);line-height:1.05;color:#7a1230;margin:0 0 14px;overflow-wrap:normal;hyphens:none}
 .pron{font-family:'Crimson Pro',Georgia,serif;font-style:italic;color:#8a8a8a;font-size:clamp(24px,7vw,34px);margin:0 0 18px}
 .mean{font-family:'Crimson Pro',Georgia,serif;color:#7a1230;font-size:clamp(28px,8vw,40px);line-height:1.25;margin:0}
 </style></head><body>
@@ -38,8 +36,12 @@ if(idx===null){
   try{localStorage.setItem(KEY,JSON.stringify({seen:seen,cur:idx,t:Date.now()}))}catch(e){}
 }
 var x=WORDS[idx],w=document.getElementById("w");
-w.textContent=x[0];if(x[0].length>24)w.className="word xl";else if(x[0].length>11)w.className="word long";
+w.textContent=x[0];
 document.getElementById("p").textContent="("+x[1]+")";
 document.getElementById("m").textContent=x[2];
 document.title=x[0];
+function fit(){w.style.fontSize="";var sz=parseFloat(getComputedStyle(w).fontSize);
+  while(w.scrollWidth>w.clientWidth+0.5&&sz>12){sz-=1;w.style.fontSize=sz+"px"}}
+fit();window.addEventListener("resize",fit);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 </script></body></html>
